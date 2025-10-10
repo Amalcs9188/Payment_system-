@@ -420,7 +420,7 @@ export default function DailySalePage() {
                   </div>
                   <div className="space-y-2 p-3 rounded-lg bg-background/70">
                     <p className="text-sm text-muted-foreground">
-                      Total Cash Online
+                      Total Cash Onlinee
                     </p>
                     <p className="text-2xl font-bold">₹{cardCash + upiCash}</p>
                   </div>
