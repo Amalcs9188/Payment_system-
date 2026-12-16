@@ -1,26 +1,16 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Anek_Latin } from "next/font/google";
 import "./globals.css";
-import { SidebarProvider } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/app-sidebar";
-import { cn } from "@/lib/utils";
-import Navbar from "@/components/Navbar";
-import { QueryProvider } from "./query-provider";
-import { Toaster } from "sonner";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const anek = Anek_Latin({
+  variable: "--font-anek",
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
-  title: "Cafe Payment",
-  description: "A simple cafe payment system",
+  title: "DR Cafe Cash Calculator",
+  description: "Count the drawer and check your cafe's daily cash.",
 };
 
 export default function RootLayout({
@@ -30,36 +20,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body
-        className={cn(
-          "min-h-screen bg-background font-sans antialiased",
-          geistSans.variable,
-          geistMono.variable
-        )}>
-        <QueryProvider>
-          <SidebarProvider>
-            <div className="flex h-screen w-full">
-              {/* Sidebar & Navbar */}
-              <div >
-                <AppSidebar />
-              </div>
-
-              {/* Main Content */}
-              <div className="flex-1 flex flex-col min-w-0">
-                <Navbar   />
-                <div className="mt-4 overflow-auto side_bar">{children}</div>
-
-                {/* Toast Notifications */}
-                <Toaster
-                  position="top-right"
-                  richColors={true}
-                  style={{ zIndex: 9999 }}
-                />
-              </div>
-            </div>
-          </SidebarProvider>
-        </QueryProvider>
-      </body>
+      <body className={anek.variable}>{children}</body>
     </html>
   );
 }
