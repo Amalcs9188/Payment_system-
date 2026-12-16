@@ -1,0 +1,18 @@
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  # The build is plain files, so Netlify's Next.js adapter isn't needed.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
+# The calculator used to live at these addresses; keep old bookmarks working.
+[[redirects]]
+  from = "/daily-sale/*"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/dashboard"
+  to = "/"
+  status = 302
